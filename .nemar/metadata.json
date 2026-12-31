@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Mapping effective connectivity of human amygdala with intracranial stimulation - es-TT evoked potentials",
-  "description": "Intracranial EEG evoked-potential epochs recorded during single-pulse electrical stimulation of the amygdala (electrical stimulation tract-tracing, es-TT) in 11 neurosurgical patients. The dataset comprises 46 stimulation runs of epoched recordings from depth, strip and grid electrodes. It supports mapping of effective connectivity of the human amygdala and accompanies Sawada et al., Nature Communications 2022.",
-  "methods_description": "Epoched iEEG evoked potentials (typically 60 epochs per run) were recorded with intracranial electrodes during single-pulse stimulation of the amygdala, with a subgaleal reference. Sampling rates were 8 kHz for most runs, 2 kHz and 16 kHz for some. The stimulus artefact defines epoch time zero. Data were converted from MATLAB EP_data3D matrices to BIDS.",
+  "description": "Epoched intracranial EEG evoked-potential recordings acquired during single-pulse electrical stimulation of the amygdala (electrical stimulation tract-tracing, es-TT) in 11 neurosurgical patients, comprising 46 stimulation runs. The data support mapping of effective connectivity of amygdala subdivisions and were originally released on OSF to accompany Sawada et al., Nature Communications 2022. Sampling rates were not stored in the release and were inferred per run: 8000 Hz for 37 runs, 2000 Hz for sub-369 runs 91/92, and 16000 Hz for sub-400 (runs 72, 73) and sub-515 (all 5 runs), as corrected in version 1.0.3. This supersedes the earlier statements of 39 runs at 8000 Hz and an unresolved sub-400 rate in the README Content section.",
+  "methods_description": "Intracranial electrodes (depth, strip and grid contacts) recorded evoked potentials to single-pulse electrical stimulation of the amygdala. Each run consists of typically 60 epochs (25-62 per run) stored back to back, with the stimulus artefact as time zero. The release files do not store the sampling rate, so it was inferred per run from the pre-stimulus 60 Hz mains harmonics (60/180/300/420 Hz), which line up only at the assigned rate. Final rates (version 1.0.3, superseding the earlier README Content statements of 39 runs at 8000 Hz and an unresolved sub-400 rate): 8000 Hz for 37 of the 46 runs (including sub-369 run 100), 2000 Hz for sub-369 runs 91 and 92, and 16000 Hz for sub-400 (runs 72, 73) and sub-515 (all 5 runs). For sub-515 the deposit's experiment list states FS 16k. The sub-400 rate was corrected from 8000 to 16000 Hz in version 1.0.3, on the basis of the mains-harmonic fit and the stimulus-artefact spectrum. The BrainVision headers of the 9 runs not at 8000 Hz carry the corrected rates; use SamplingFrequency in the _ieeg.json files. Caveat: sub-369 run 100 is not time-locked to the stimulation. None of its 60 epochs has a stimulus artefact at the centre, and 83% of its trial x channel pairs are NaN, so its events.tsv onsets do not mark pulses and the run should be excluded from evoked-response analyses. Reference was a subgaleal contact (per the article), and units are microvolts (inferred from baseline amplitudes, not stated in the release). Channels with NaN samples are marked bad.",
   "license": "GPL-3.0",
   "dataset_type": "raw",
   "authors": {
@@ -34,6 +34,12 @@
     },
     {
       "term": "stereo-EEG"
+    },
+    {
+      "term": "SEEG"
+    },
+    {
+      "term": "single-pulse electrical stimulation"
     }
   ],
   "related_identifiers": [
@@ -64,7 +70,7 @@
     "ieeg"
   ],
   "sizes": [
-    "34.88 GB (98 files)"
+    "34.88 GB (151 files)"
   ],
   "formats": [
     ".eeg",
@@ -76,8 +82,7 @@
     ".tsv",
     ".vhdr",
     ".vmrk",
-    ".xlsx",
-    ".yml"
+    ".xlsx"
   ],
-  "source_hash": "54383f99f60cc56acbfa4d3e0559cd3abb8bea5ce4251e2da5ffb23eed5bd21e"
+  "source_hash": "f529cc0570c4377daac1c8096aafd6df6abe21247a9c8d6b5c2e8ab72ec5b0fd"
 }
